@@ -1,0 +1,24 @@
+
+name: Application Health Monitoring
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    name: Check Live Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Application Health
+        run: |
+          echo "Checking Codomax application health..."
+
+          curl --fail --show-error --silent \
+            --max-time 30 \
+            https://codomax-cloud-web-deployment.onrender.com/health
+
+          echo ""
+          echo "Application health check completed successfully."
